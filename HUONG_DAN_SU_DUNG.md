@@ -42,11 +42,25 @@ pip install -r requirements.txt
 copy .env.example .env
 ```
 
-### 4.3. Cài đặt Mô hình AI (Quan trọng)
-Vì tệp mô hình AI rất nặng nên không được đưa lên GitHub. Bạn cần thực hiện:
-1. Tạo thư mục tên là `phobert_intent_model` ở thư mục gốc của dự án.
-2. Tải các tệp mô hình (như `model.safetensors`, `config.json`...) và đặt vào thư mục này.
-   *(Lưu ý: Nếu bạn chưa có sẵn, hệ thống sẽ cố gắng sử dụng các thiết lập mặc định hoặc bạn cần liên hệ người quản trị để lấy link tải).*
+### 4.3. Cài đặt Mô hình AI & Công cụ ngôn ngữ (Bắt buộc)
+Do giới hạn dung lượng của GitHub, các tệp mô hình nặng đã bị chặn. Bạn cần tải và đặt chúng vào đúng vị trí như sau:
+
+#### 1. Mô hình Phân loại Ý định (PhoBERT)
+Tạo thư mục `phobert_intent_model/` ở thư mục gốc và bỏ các tệp sau vào:
+- `model.safetensors` (Quan trọng nhất)
+- `config.json`
+- `vocab.txt`
+- `bpe.codes`
+- `tokenizer_config.json`
+- `id2label.json` / `label2id.json`
+
+#### 2. Công cụ Tách từ (VnCoreNLP)
+Đảm bảo thư mục `vendor/vncorenlp/` có đầy đủ:
+- `VnCoreNLP-1.2.jar`
+- Thư mục `models/` (chứa các tệp wordsegmenter, postagger, ner, dep)
+
+> [!TIP]
+> **Link tải trọn bộ Model (Khuyên dùng)**: [Dán link Google Drive của bạn vào đây để người dùng dễ tải]
 
 ### 4.4. Khởi chạy hạ tầng Database (Docker)
 ```powershell
