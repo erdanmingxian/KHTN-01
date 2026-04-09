@@ -30,19 +30,25 @@ Quy trình xử lý truy vấn của KHTN01 tuân thủ mô hình RAG nâng cao:
 
 ### 4.2. Thiết lập môi trường ảo và cấu hình
 ```powershell
-# Tạo và kích hoạt môi trường ảo
+# 1. Tạo và kích hoạt môi trường ảo
 python -m venv .venv
 .venv\Scripts\activate
 
-# Cấu hình biến môi trường
-# Copy tệp .env.example thành .env và điền API Key của bạn
-copy .env.example .env
-
-# Cài đặt thư viện
+# 2. Cài đặt các thư viện cần thiết
 pip install -r requirements.txt
+
+# 3. Cấu hình biến môi trường
+# Copy tệp .env.example thành .env và điền GEMINI_API_KEY của bạn vào
+copy .env.example .env
 ```
 
-### 4.3. Khởi chạy hạ tầng Database (Docker)
+### 4.3. Cài đặt Mô hình AI (Quan trọng)
+Vì tệp mô hình AI rất nặng nên không được đưa lên GitHub. Bạn cần thực hiện:
+1. Tạo thư mục tên là `phobert_intent_model` ở thư mục gốc của dự án.
+2. Tải các tệp mô hình (như `model.safetensors`, `config.json`...) và đặt vào thư mục này.
+   *(Lưu ý: Nếu bạn chưa có sẵn, hệ thống sẽ cố gắng sử dụng các thiết lập mặc định hoặc bạn cần liên hệ người quản trị để lấy link tải).*
+
+### 4.4. Khởi chạy hạ tầng Database (Docker)
 ```powershell
 cd Docker
 docker-compose up -d
@@ -50,9 +56,15 @@ docker-compose up -d
 *Ghi chú: Lệnh này kích hoạt đồng thời Neo4j, Milvus, MinIO và Redis.*
 
 ## 5. Quy trình nạp dữ liệu (Data Ingestion Pipeline)
-Để hệ thống có thể hoạt động, cần thực hiện nạp dữ liệu thô vào các kho tri thức:
-1. **Nạp tài nguyên đa phương thức**: `python scripts/upload_images.py` (Lưu trữ ảnh vào MinIO).
-2. **Nạp dữ liệu tri thức hỗn hợp**: `python scripts/reingest_data.py` (Chuyển đổi dữ liệu từ Excel sang Graph và Vector DB).
+Để hệ thống có thể hoạt động, cần thực hiện nạp dữ liệu từ Excel vào các kho tri thức:
+1. **Khởi động Docker**: Đảm bảo các dịch vụ Neo4j, Milvus, MinIO đang chạy.
+2. **Nạp dữ liệu tổng hợp**: 
+   ```powershell
+   python scripts/reingest_data.py
+   ```
+   *(Lệnh này sẽ tự động cập nhật tệp JSONL, nạp dữ liệu vào Neo4j và Milvus cùng một lúc).*
+
+3. **Nạp hình ảnh (nếu cần)**: `python scripts/upload_images.py` (Lưu trữ ảnh vào MinIO).
 
 ## 6. Vận hành thực nghiệm (Operation)
 Khởi chạy giao diện tương tác người dùng:
