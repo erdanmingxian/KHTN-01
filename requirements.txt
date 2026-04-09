@@ -1,0 +1,35 @@
+# --- Core Dependencies ---
+neo4j>=5.23.0
+pymilvus>=2.4.0
+minio>=7.2.7
+redis>=5.0.8
+pymupdf>=1.24.0
+pydantic>=2.8.0
+pydantic-settings>=2.4.0
+python-dotenv>=1.0.1
+google-generativeai>=0.8.0
+sentence-transformers>=2.6.1
+scikit-learn>=1.4
+typing-extensions>=4.12.2
+tiktoken>=0.12.0
+numpy>=1.24.0
+Pillow>=10.0.0
+streamlit>=1.30.0
+gTTS>=2.5.1
+
+# --- Vision Dependencies (Florence-2) ---
+torch>=2.1.0
+torchvision>=0.16.0
+transformers>=4.40.0
+einops>=0.7.0
+timm>=0.9.0
+accelerate>=0.26.0
+
+# --- Dev Dependencies (Optional for development) ---
+pytest>=8.0.0
+black>=24.0.0
+ipykernel>=6.29.0
+openpyxl>=3.1.0
+py-vncorenlp>=0.1.4
+datasets>=2.18.0
+pyyaml>=6.0.1

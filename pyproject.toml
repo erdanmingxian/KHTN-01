@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "KHTN01-system"
+version = "0.1.0"
+description = "Hệ thống RAG đa tầng dựa trên Đồ thị tri thức đa phương thức (KHTN01) cho giáo dục KHTN."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name/Team Ura", email = "your.email@example.com"}
+]
+keywords = ["RAG", "Knowledge Graph", "Neo4j", "Milvus", "Gemini", "Education AI"]
+
+# Danh sách các thư viện cần thiết (Dependencies)
+dependencies = [
+    "neo4j>=5.23.0",             # Graph Database (Strategy I)
+    "pymilvus>=2.4.0",           # Vector Database (Strategy II)
+    "minio>=7.2.7",              # Lưu trữ ảnh/video (Multimodal)
+    "redis>=5.0.8",              # Caching & Session
+    "pymupdf>=1.24.0",          # Parsing tài liệu PDF
+    "pydantic>=2.8.0",           # Quản lý cấu trúc dữ liệu
+    "pydantic-settings>=2.4.0",  # Load config từ .env
+    "python-dotenv>=1.0.1",      # Quản lý biến môi trường
+    "google-generativeai>=0.8.0", # LLM chính (Gemini 1.5 Flash)
+    "sentence-transformers>=2.6.1", # Embedding local (nếu cần)
+    "scikit-learn>=1.4",         # Hỗ trợ tính toán Ranker
+    "typing-extensions>=4.12.2",
+    "tiktoken>=0.12.0",          # Tokenizer
+    "numpy>=1.24.0",
+    "Pillow>=10.0.0",            # Image processing
+    "streamlit>=1.30.0",         # Web UI
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",             # Chạy unit test
+    "black>=24.0.0",              # Format code
+    "ipykernel>=6.29.0",         # Chạy Jupyter Notebook trong examples/
+]
+
+[tool.setuptools.packages.find]
+# Tự động tìm các package trong thư mục KHTN01/
+include = ["KHTN01*", "examples*"]
+
+[tool.setuptools]
+include-package-data = true
