@@ -43,24 +43,13 @@ copy .env.example .env
 ```
 
 ### 4.3. Cài đặt Mô hình AI & Công cụ ngôn ngữ (Bắt buộc)
-Do giới hạn dung lượng của GitHub, các tệp mô hình nặng đã bị chặn. Bạn cần tải và đặt chúng vào đúng vị trí như sau:
+Do tệp mô hình rất nặng, bạn hãy thực hiện theo 3 bước sau:
 
-#### 1. Mô hình Phân loại Ý định (PhoBERT)
-Tạo thư mục `phobert_intent_model/` ở thư mục gốc và bỏ các tệp sau vào:
-- `model.safetensors` (Quan trọng nhất)
-- `config.json`
-- `vocab.txt`
-- `bpe.codes`
-- `tokenizer_config.json`
-- `id2label.json` / `label2id.json`
-
-#### 2. Công cụ Tách từ (VnCoreNLP)
-Đảm bảo thư mục `vendor/vncorenlp/` có đầy đủ:
-- `VnCoreNLP-1.2.jar`
-- Thư mục `models/` (chứa các tệp wordsegmenter, postagger, ner, dep)
-
-> [!TIP]
-> **Link tải trọn bộ Model (Khuyên dùng)**: [Dán link Google Drive của bạn vào đây để người dùng dễ tải]
+1. **Tải về**: [BẤM VÀO ĐÂY ĐỂ TẢI TRỌN BỘ MODEL (.ZIP)]
+2. **Giải nén**: Giải nén tệp vừa tải vào ngay thư mục gốc của dự án.
+3. **Kiểm tra**: Sau khi giải nén, đảm bảo sơ đồ thư mục của bạn trông như sau:
+   - `phobert_intent_model/` (chứa các file .safetensors, .json, .txt...)
+   - `vendor/vncorenlp/` (chứa file .jar và thư mục models/)
 
 ### 4.4. Khởi chạy hạ tầng Database (Docker)
 ```powershell
