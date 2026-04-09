@@ -45,7 +45,7 @@ copy .env.example .env
 ### 4.3. Cài đặt Mô hình AI & Công cụ ngôn ngữ (Bắt buộc)
 Do tệp mô hình rất nặng, bạn hãy thực hiện theo 3 bước sau:
 
-1. **Tải về**: [BẤM VÀO ĐÂY ĐỂ TẢI TRỌN BỘ MODEL (.ZIP)]
+1. **Tải về**: [https://drive.google.com/file/d/1bZVrp6U_tcfbdKhaYPTGgU9ooGKbbYXy/view?usp=drive_link]
 2. **Giải nén**: Giải nén tệp vừa tải vào ngay thư mục gốc của dự án.
 3. **Kiểm tra**: Sau khi giải nén, đảm bảo sơ đồ thư mục của bạn trông như sau:
    - `phobert_intent_model/` (chứa các file .safetensors, .json, .txt...)
