@@ -148,8 +148,7 @@ Docker/neo4j/logs/
 Docker/milvus/db/
 Docker/milvus/logs/
 Docker/milvus/wal/
-Docker/volumes/milvus/data/
-Docker/volumes/minio_data/
+Docker/volumes/
 KHTN-01.pyproj
 vendor/vncorenlp/models/
 

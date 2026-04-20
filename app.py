@@ -1,6 +1,11 @@
 import streamlit as st
 import random
 import streamlit.components.v1 as components
+import markdown
+import os
+import sys
+import base64
+import re
 
 # ================== CẤU HÌNH TRANG ==================
 st.set_page_config(page_title="Hành Tinh Khoa Học Kỳ Thú", layout="wide")
@@ -508,18 +513,21 @@ with st.container():
             pass
 # ================== KẾT NỐI HỆ THỐNG AI TỪ DỰ ÁN KHTN-01 ==================
 import sys
+import os
 from pathlib import Path
 
-khtn_path = r"e:\apppython\KHTN-01"
+# Tự động lấy đường dẫn tuyệt đối của thư mục chứa file app.py
+current_dir = os.path.dirname(os.path.abspath(__file__))
+khtn_path = current_dir
+
 if khtn_path not in sys.path:
     sys.path.insert(0, khtn_path)
 
 @st.cache_resource
 def init_scientific_discovery_ai():
     try:
-        import os
         from dotenv import load_dotenv
-        env_path = r"e:\apppython\KHTN-01\.env"
+        env_path = os.path.join(khtn_path, ".env")
         if os.path.exists(env_path):
             load_dotenv(env_path)
 
@@ -859,13 +867,16 @@ if st.session_state.current_answer:
     # Lấy base64 từ session state
     audio_b64 = st.session_state.get('current_audio_b64', '')
 
+    # Chuyển đổi Markdown sang HTML để hiển thị chính xác ảnh và định dạng bên trong <div>
+    answer_html = markdown.markdown(answer, extensions=['extra', 'tables'])
+    
     st.markdown(f"""
 <div id="result-anchor" class="result-container" style="position: relative;">
     <h2 style="color: #E91E63; font-family: 'Arial', sans-serif; font-weight:bold; text-align:center; font-size:55px; margin-top:5px; margin-bottom:5px;">
         {child_name} biết không?
     </h2>
     <hr style="border: 2px dashed #FFCA28; margin-top: 10px;">
-    <div class="result-body-text">{answer}</div>
+    <div class="result-body-text">{answer_html}</div>
     <div style="display: flex; justify-content: center; margin-top: 15px;">
         <button id="speak-answer-btn" data-audio="{audio_b64}" title="Đọc cho bé nghe bằng tiếng Việt" style="
             background: linear-gradient(135deg, #FFEB3B, #FF9800);
